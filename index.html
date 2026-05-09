@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Service</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  :root {
+    --bg: #1A1A2E;
+    --card: #16213E;
+    --card2: #0F3460;
+    --orange: #FF6B35;
+    --orange2: #e55a26;
+    --text: #E2E8F0;
+    --muted: #94A3B8;
+    --dim: #475569;
+    --border: #334155;
+    --green: #10B981;
+    --red: #EF4444;
+    --yellow: #F59E0B;
+    --blue: #2563EB;
+    --purple: #7C3AED;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    min-height: 600px
+  }
+
+  /* TOP BAR */
+  .topbar {
+    background: var(--card2);
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    height: 48px;
+    gap: 24px;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--border)
+  }
+
+  .logo {
+    color: var(--orange);
+    font-weight: 700;
+    font-size: 15px;
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px
+  }
+
+  .nav-item {
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--muted);
+    transition: all .15s;
+    border: none;
+    background: none;
+    white-space: nowrap
+  }
+
+  .nav-item.active {
+    color: var(--orange);
+    background: rgba(255, 107, 53, .12)
+  }
+
+  .nav-item:hover:not(.active) {
+    color: var(--text);
+    background: rgba(255, 255, 255, .06)
+  }
+
+  .topbar-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px
+  }
+
+  .user-badge {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px
+  }
+
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff
+  }
+
+  /* LAYOUT */
+  .main {
+    display: flex;
+    flex: 1;
+    overflow: hidden
+  }
+
+  .sidebar {
+    width: 200px;
+    background: var(--card);
+    border-right: 1px solid var(--border);
+    padding: 12px 8px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px
+  }
+
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--muted);
+    transition: all .15s;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left
+  }
+
+  .sidebar-item:hover:not(.active) {
+    color: var(--text);
+    background: rgba(255, 255, 255, .06)
+  }
+
+  .sidebar-item.active {
+    color: #fff;
+    background: var(--orange)
+  }
+
+  .sidebar-item i {
+    font-size: 16px
+  }
+
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    background: var(--bg)
+  }
+
+  /* SCREENS */
+  .screen {
+    display: none
+  }
+
+  .screen.active {
+    display: block
+  }
+
+  /* LOGIN SCREEN */
+  .login-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px
+  }
+
+  .login-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    width: 340px
+  }
+
+  .login-logo {
+    text-align: center;
+    margin-bottom: 24px
+  }
+
+  .login-logo .icon {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 8px
+  }
+
+  .login-logo h2 {
+    color: var(--orange);
+    font-size: 20px;
+    font-weight: 700
+  }
+
+  .login-logo p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px
+  }
+
+  .field-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+    margin-top: 14px;
+    display: block
+  }
+
+  .field-input {
+    width: 100%;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+    transition: border .15s
+  }
+
+  .field-input:focus {
+    border-color: var(--orange)
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: var(--orange);
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background .15s
+  }
+
+  .btn-primary:hover {
+    background: var(--orange2)
+  }
+
+  .btn-secondary {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 14px;
+    color: var(--text);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .15s
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--orange);
+    color: var(--orange)
+  }
+
+  .login-roles {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 16px
+  }
+
+  .role-btn {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: var(--text);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all .15s;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center
+  }
+
+  .role-btn:hover {
+    border-color: var(--orange);
+    color: var(--orange)
+  }
+
+  .role-btn span {
+    color: var(--muted);
+    font-size: 11px
+  }
+
+  .error-msg {
+    color: var(--red);
+    font-size: 12px;
+    margin-top: 8px;
+    display: none;
+    padding: 8px 10px;
+    background: rgba(239, 68, 68, .1);
+    border-radius: 6px;
+    border-left: 3px solid var(--red)
+  }
+
+  /* CARDS GRID */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 16px
+  }
+
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px
+  }
+
+  .kpi-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px
+  }
+
+  .kpi-val {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text)
+  }
+
+  .kpi-sub {
+    font-size: 11px;
+    margin-top: 4px
+  }
+
+  .kpi-up {
+    color: var(--green)
+  }
+
+  .kpi-down {
+    color: var(--red)
+  }
+
+  /* ORDERS GRID */
+  .orders-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px
+  }
+
+  .order-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all .2s;
+    position: relative
+  }
+
+  .order-card:hover {
+    transform: translateY(-2px)
+  }
+
+  .order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px
+  }
+
+  .order-id {
+    font-weight: 700;
+    font-size: 14px
+  }
+
+  .order-loc {
+    font-size: 11px;
+    color: var(--muted)
+  }
+
+  .status-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 20px
+  }
+
+  .order-items {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 8px 0;
+    line-height: 1.5
+  }
+
+  .order-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px
+  }
+
+  .order-sum {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--orange)
+  }
+
+  .btn-status {
+    background: var(--orange);
+    border: none;
+    border-radius: 6px;
+    padding: 5px 10px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s
+  }
+
+  .btn-status:hover {
+    background: var(--orange2)
+  }
+
+  /* MENU SCREEN */
+  .menu-layout {
+    display: grid;
+    grid-template-columns: 160px 1fr 220px;
+    gap: 12px;
+    height: calc(100vh - 120px)
+  }
+
+  .cat-list {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 10px;
+    overflow-y: auto
+  }
+
+  .cat-item {
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--muted);
+    transition: all .15s;
+    margin-bottom: 2px
+  }
+
+  .cat-item:hover:not(.active) {
+    color: var(--text);
+    background: rgba(255, 255, 255, .06)
+  }
+
+  .cat-item.active {
+    background: var(--orange);
+    color: #fff
+  }
+
+  .dish-list {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 12px;
+    overflow-y: auto
+  }
+
+  .dish-search {
+    width: 100%;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 10px;
+    outline: none
+  }
+
+  .dish-search:focus {
+    border-color: var(--orange)
+  }
+
+  .dish-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px
+  }
+
+  .dish-table th {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--border)
+  }
+
+  .dish-table td {
+    padding: 8px;
+    border-bottom: 1px solid rgba(51, 65, 85, .4);
+    vertical-align: middle
+  }
+
+  .dish-row {
+    cursor: pointer;
+    transition: background .1s;
+    border-radius: 6px
+  }
+
+  .dish-row:hover {
+    background: rgba(255, 107, 53, .08)
+  }
+
+  .dish-row.selected {
+    background: rgba(30, 58, 95, .8)
+  }
+
+  .dish-avail {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block
+  }
+
+  .dish-avail.yes {
+    background: var(--green)
+  }
+
+  .dish-avail.no {
+    background: var(--red)
+  }
+
+  .cart-panel {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column
+  }
+
+  .cart-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: var(--orange)
+  }
+
+  .cart-items {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0
+  }
+
+  .cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    background: var(--card2);
+    border-radius: 8px;
+    margin-bottom: 6px;
+    gap: 8px
+  }
+
+  .cart-item-name {
+    font-size: 12px;
+    flex: 1
+  }
+
+  .cart-qty {
+    display: flex;
+    align-items: center;
+    gap: 6px
+  }
+
+  .qty-btn {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center
+  }
+
+  .qty-btn:hover {
+    border-color: var(--orange);
+    color: var(--orange)
+  }
+
+  .cart-item-price {
+    font-size: 12px;
+    color: var(--orange);
+    font-weight: 600;
+    white-space: nowrap
+  }
+
+  .cart-sep {
+    border-top: 1px solid var(--border);
+    margin: 10px 0
+  }
+
+  .cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 13px
+  }
+
+  .cart-total-val {
+    font-weight: 700;
+    color: var(--orange);
+    font-size: 16px
+  }
+
+  .order-type-row {
+    display: flex;
+    gap: 6px;
+    margin: 8px 0
+  }
+
+  .type-btn {
+    flex: 1;
+    padding: 5px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--card2);
+    color: var(--muted);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all .15s
+  }
+
+  .type-btn.active {
+    border-color: var(--orange);
+    color: var(--orange);
+    background: rgba(255, 107, 53, .1)
+  }
+
+  .empty-cart {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    padding: 20px 0
+  }
+
+  .cart-empty-icon {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 8px;
+    opacity: .4
+  }
+
+  /* EMPLOYEES */
+  .emp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden
+  }
+
+  .emp-table th {
+    background: rgba(255, 255, 255, .04);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border)
+  }
+
+  .emp-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(51, 65, 85, .4)
+  }
+
+  .emp-table tr:hover td {
+    background: rgba(255, 255, 255, .03)
+  }
+
+  .emp-name {
+    font-weight: 600
+  }
+
+  .badge {
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600
+  }
+
+  .badge-green {
+    background: rgba(16, 185, 129, .15);
+    color: var(--green)
+  }
+
+  .badge-red {
+    background: rgba(239, 68, 68, .15);
+    color: var(--red)
+  }
+
+  .badge-blue {
+    background: rgba(37, 99, 235, .15);
+    color: #60A5FA
+  }
+
+  .badge-orange {
+    background: rgba(255, 107, 53, .15);
+    color: var(--orange)
+  }
+
+  .badge-purple {
+    background: rgba(124, 58, 237, .15);
+    color: #A78BFA
+  }
+
+  /* REPORTS */
+  .report-filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px
+  }
+
+  .date-input {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    color: var(--text);
+    font-size: 13px;
+    outline: none
+  }
+
+  .date-input:focus {
+    border-color: var(--orange)
+  }
+
+  .report-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px
+  }
+
+  .report-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px
+  }
+
+  .chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 140px;
+    padding: 10px 0
+  }
+
+  .bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex: 1
+  }
+
+  .bar {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    transition: all .4s;
+    cursor: pointer;
+    min-height: 4px
+  }
+
+  .bar:hover {
+    filter: brightness(1.2)
+  }
+
+  .bar-label {
+    font-size: 10px;
+    color: var(--muted)
+  }
+
+  .bar-val {
+    font-size: 10px;
+    color: var(--text);
+    font-weight: 600
+  }
+
+  .top-list {
+    list-style: none
+  }
+
+  .top-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(51, 65, 85, .4);
+    font-size: 13px
+  }
+
+  .top-list li:last-child {
+    border: none
+  }
+
+  .top-rank {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--card2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0
+  }
+
+  .top-rank.gold {
+    background: var(--yellow);
+    color: #000
+  }
+
+  .top-name {
+    flex: 1
+  }
+
+  .top-qty {
+    color: var(--muted);
+    font-size: 12px
+  }
+
+  .top-rev {
+    color: var(--orange);
+    font-weight: 600;
+    font-size: 12px
+  }
+
+  /* SECTION HEADER */
+  .sec-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px
+  }
+
+  .sec-title {
+    font-size: 16px;
+    font-weight: 700
+  }
+
+  .sec-actions {
+    display: flex;
+    gap: 8px
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--card2);
+    border: 1px solid var(--green);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 600;
+    display: none;
+    z-index: 999;
+    animation: fadeIn .3s
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px)
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0)
+    }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 2px
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent
+  }
+
+  /* STATUS COLORS */
+  .s-new {
+    background: rgba(37, 99, 235, .15);
+    color: #60A5FA;
+    border-color: #2563EB
+  }
+
+  .s-cooking {
+    background: rgba(245, 158, 11, .15);
+    color: var(--yellow);
+    border-color: var(--yellow)
+  }
+
+  .s-ready {
+    background: rgba(16, 185, 129, .15);
+    color: var(--green);
+    border-color: var(--green)
+  }
+
+  .s-delivering {
+    background: rgba(124, 58, 237, .15);
+    color: #A78BFA;
+    border-color: var(--purple)
+  }
+
+  .s-delivered {
+    background: rgba(71, 85, 105, .15);
+    color: var(--muted);
+    border-color: var(--dim)
+  }
+
+  .s-cancelled {
+    background: rgba(239, 68, 68, .15);
+    color: var(--red);
+    border-color: var(--red)
+  }
+</style>
+
+</head>
+<body>
+<div class="app" id="app">
+
+    <!-- TOP BAR (скрыт на логине) -->
+    <div class="topbar" id="topbar" style="display:none">
+      <div class="logo"><i class="ti ti-tools-kitchen-2" aria-hidden="true"></i> Food Service</div>
+      <button class="nav-item active" onclick="switchScreen('orders')" id="nav-orders">Заказы</button>
+      <button class="nav-item" onclick="switchScreen('menu')" id="nav-menu">Меню</button>
+      <button class="nav-item" onclick="switchScreen('employees')" id="nav-employees"
+        style="display:none">Сотрудники</button>
+      <button class="nav-item" onclick="switchScreen('reports')" id="nav-reports" style="display:none">Отчёты</button>
+      <div class="topbar-right">
+        <div class="user-badge">
+          <div class="avatar" id="user-avatar">ИК</div>
+          <span id="user-name">Иван Козлов</span>
+        </div>
+        <button class="btn-secondary" onclick="logout()" style="font-size:12px;padding:4px 10px">
+          <i class="ti ti-logout" aria-hidden="true"></i> Выход
+        </button>
+      </div>
+    </div>
+
+    <!-- LOGIN SCREEN -->
+    <div class="screen active" id="screen-login"
+      style="flex:1;display:flex;align-items:center;justify-content:center;padding:20px">
+      <div class="login-card">
+        <div class="login-logo">
+          <i class="ti ti-tools-kitchen-2" style="font-size:42px;color:var(--orange)" aria-hidden="true"></i>
+          <h2>Food Service</h2>
+          <p>Система управления рестораном</p>
+        </div>
+        <label class="field-label">Электронная почта</label>
+        <input class="field-input" type="email" id="login-email" placeholder="admin@foodservice.ru"
+          value="waiter@foodservice.ru">
+        <label class="field-label">Пароль</label>
+        <input class="field-input" type="password" id="login-pass" placeholder="••••••••" value="password123">
+        <div class="error-msg" id="login-error">Неверный email или пароль</div>
+        <button class="btn-primary" onclick="doLogin()">
+          <i class="ti ti-login" aria-hidden="true"></i> Войти в систему
+        </button>
+        <div style="margin-top:16px;font-size:11px;color:var(--muted);text-align:center">Быстрый вход:</div>
+        <div class="login-roles">
+          <button class="role-btn" onclick="quickLogin('admin')"><span>👑</span> Администратор <span>Полный
+              доступ</span></button>
+          <button class="role-btn" onclick="quickLogin('manager')"><span>📋</span> Менеджер смены <span>Отчёты +
+              меню</span></button>
+          <button class="role-btn" onclick="quickLogin('waiter')"><span>🍽</span> Официант <span>Заказы +
+              меню</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN LAYOUT -->
+    <div class="main" id="main-layout" style="display:none">
+
+      <!-- SIDEBAR (только для некоторых экранов) -->
+      <div class="sidebar" id="sidebar">
+        <button class="sidebar-item active" id="sb-orders" onclick="switchSub('orders')">
+          <i class="ti ti-clipboard-list" aria-hidden="true"></i> Активные заказы
+        </button>
+        <button class="sidebar-item" id="sb-history" onclick="switchSub('history')">
+          <i class="ti ti-history" aria-hidden="true"></i> История
+        </button>
+        <div style="flex:1"></div>
+        <button class="sidebar-item" onclick="showToast('Настройки в разработке')" style="color:var(--dim)">
+          <i class="ti ti-settings" aria-hidden="true"></i> Настройки
+        </button>
+      </div>
+
+      <!-- CONTENT AREA -->
+      <div class="content">
+
+        <!-- ORDERS SCREEN -->
+        <div class="screen active" id="screen-orders">
+          <div class="kpi-grid" id="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Активных заказов</div>
+              <div class="kpi-val" id="kpi-active">6</div>
+              <div class="kpi-sub kpi-up">↑ 2 за час</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Выручка за смену</div>
+              <div class="kpi-val">28 450 ₽</div>
+              <div class="kpi-sub kpi-up">↑ +12% к вчера</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Средний чек</div>
+              <div class="kpi-val">895 ₽</div>
+              <div class="kpi-sub kpi-up">↑ +3%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Завершено сегодня</div>
+              <div class="kpi-val">32</div>
+              <div class="kpi-sub kpi-up">↑ Норма</div>
+            </div>
+          </div>
+          <div class="sec-header">
+            <div class="sec-title"><i class="ti ti-clipboard-list" aria-hidden="true"></i> Активные заказы</div>
+            <div class="sec-actions">
+              <button class="btn-secondary" onclick="addNewOrder()"><i class="ti ti-plus" aria-hidden="true"></i> Новый
+                заказ</button>
+            </div>
+          </div>
+          <div class="orders-grid" id="orders-grid"></div>
+        </div>
+
+        <!-- MENU SCREEN -->
+        <div class="screen" id="screen-menu">
+          <div class="menu-layout">
+            <div class="cat-list" id="cat-list"></div>
+            <div class="dish-list">
+              <input class="dish-search" id="dish-search" placeholder="🔍 Поиск блюда..." oninput="filterDishes()">
+              <table class="dish-table">
+                <thead>
+                  <tr>
+                    <th>Название</th>
+                    <th>Цена</th>
+                    <th>Вес</th>
+                    <th>Ккал</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="dish-tbody"></tbody>
+              </table>
+            </div>
+            <div class="cart-panel">
+              <div class="cart-title"><i class="ti ti-shopping-cart" aria-hidden="true"></i> Корзина</div>
+              <div class="cart-items" id="cart-items">
+                <div class="empty-cart"><i class="ti ti-shopping-cart"
+                    style="font-size:28px;display:block;opacity:.3;margin-bottom:6px" aria-hidden="true"></i>Дважды
+                  кликните<br>по блюду чтобы добавить</div>
+              </div>
+              <div class="cart-sep"></div>
+              <div class="cart-total-row"><span>Итого:</span><span class="cart-total-val" id="cart-total">0 ₽</span>
+              </div>
+              <div class="order-type-row">
+                <button class="type-btn active" id="type-dine" onclick="setType('dine_in')">В зале</button>
+                <button class="type-btn" id="type-take" onclick="setType('takeaway')">Навынос</button>
+                <button class="type-btn" id="type-del" onclick="setType('delivery')">Доставка</button>
+              </div>
+              <button class="btn-primary" onclick="placeOrder()" style="margin-top:8px">Оформить заказ</button>
+              <button class="btn-secondary" onclick="clearCart()" style="width:100%;margin-top:6px">Очистить</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- EMPLOYEES SCREEN -->
+        <div class="screen" id="screen-employees">
+          <div class="sec-header">
+            <div class="sec-title"><i class="ti ti-users" aria-hidden="true"></i> Сотрудники</div>
+            <button class="btn-secondary" onclick="showToast('Форма добавления сотрудника открыта')"><i
+                class="ti ti-plus" aria-hidden="true"></i> Добавить</button>
+          </div>
+          <table class="emp-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Сотрудник</th>
+                <th>Должность</th>
+                <th>Email</th>
+                <th>Телефон</th>
+                <th>С</th>
+                <th>Статус</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="emp-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- REPORTS SCREEN -->
+        <div class="screen" id="screen-reports">
+          <div class="sec-header">
+            <div class="sec-title"><i class="ti ti-chart-bar" aria-hidden="true"></i> Отчёты и аналитика</div>
+          </div>
+          <div class="report-filters">
+            <i class="ti ti-calendar" style="color:var(--muted)" aria-hidden="true"></i>
+            <span style="color:var(--muted);font-size:13px">Период:</span>
+            <input type="date" class="date-input" id="date-from" value="2025-03-01">
+            <span style="color:var(--muted)">—</span>
+            <input type="date" class="date-input" id="date-to" value="2025-03-31">
+            <button class="btn-primary" onclick="buildReport()" style="width:auto;padding:6px 16px;margin:0">
+              <i class="ti ti-chart-line" aria-hidden="true"></i> Построить
+            </button>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Выручка за период</div>
+              <div class="kpi-val">284 500 ₽</div>
+              <div class="kpi-sub kpi-up">↑ +12% к прошлому</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Всего заказов</div>
+              <div class="kpi-val">1 247</div>
+              <div class="kpi-sub kpi-up">↑ +8%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Средний чек</div>
+              <div class="kpi-val">228 ₽</div>
+              <div class="kpi-sub kpi-up">↑ +3%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Топ блюдо</div>
+              <div class="kpi-val" style="font-size:14px">Пицца Маргарита</div>
+              <div class="kpi-sub kpi-up">287 заказов</div>
+            </div>
+          </div>
+          <div class="report-grid">
+            <div class="report-card">
+              <div style="font-weight:600;font-size:13px;margin-bottom:8px">Выручка по дням недели (тыс. ₽)</div>
+              <div class="chart-bars" id="bar-chart"></div>
+            </div>
+            <div class="report-card">
+              <div style="font-weight:600;font-size:13px;margin-bottom:10px">Топ-10 блюд по заказам</div>
+              <ol class="top-list" id="top-list"></ol>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const USERS = {
+      admin: { name: 'Алексей Смирнов', initials: 'АС', role: 'admin', label: 'Администратор' },
+      manager: { name: 'Мария Петрова', initials: 'МП', role: 'manager', label: 'Менеджер' },
+      waiter: { name: 'Иван Козлов', initials: 'ИК', role: 'waiter', label: 'Официант' },
+    };
+    let currentUser = null;
+    let orders = [
+      { id: '#0042', loc: 'Стол 3', type: 'dine_in', items: 'Цезарь с курицей × 2, Пицца Маргарита × 1', status: 'cooking', sum: 1550 },
+      { id: '#0043', loc: 'Доставка', type: 'delivery', items: 'Борщ со сметаной, Греческий салат', status: 'ready', sum: 830 },
+      { id: '#0044', loc: 'Стол 7', type: 'dine_in', items: 'Тирамису × 3, Капучино × 3', status: 'new', sum: 2010 },
+      { id: '#0041', loc: 'Навынос', type: 'takeaway', items: 'Пицца Пепперони', status: 'delivering', sum: 680 },
+      { id: '#0040', loc: 'Стол 1', type: 'dine_in', items: 'Карпаччо из говядины, Латте × 2', status: 'cooking', sum: 1200 },
+      { id: '#0039', loc: 'Стол 5', type: 'dine_in', items: 'Тар-тар из лосося, Сок апельсиновый', status: 'new', sum: 970 },
+    ];
+    let nextId = 45;
+    const CATEGORIES = ['Закуски', 'Горячие блюда', 'Пицца', 'Напитки', 'Десерты'];
+    const DISHES = {
+      'Закуски': [
+        { name: 'Греческий салат', price: 450, w: 250, cal: 180, av: true },
+        { name: 'Брускетта с томатами', price: 320, w: 180, cal: 140, av: true },
+        { name: 'Карпаччо из говядины', price: 680, w: 150, cal: 220, av: true },
+        { name: 'Тар-тар из лосося', price: 590, w: 160, cal: 190, av: false },
+        { name: 'Цезарь с курицей', price: 480, w: 280, cal: 310, av: true },
+      ],
+      'Горячие блюда': [
+        { name: 'Борщ со сметаной', price: 380, w: 350, cal: 210, av: true },
+        { name: 'Стейк рибай', price: 1200, w: 300, cal: 580, av: true },
+        { name: 'Паста Карбонара', price: 550, w: 320, cal: 490, av: true },
+        { name: 'Ризотто с грибами', price: 490, w: 280, cal: 420, av: false },
+      ],
+      'Пицца': [
+        { name: 'Пицца Маргарита', price: 620, w: 500, cal: 850, av: true },
+        { name: 'Пицца Пепперони', price: 680, w: 520, cal: 920, av: true },
+        { name: 'Четыре сыра', price: 720, w: 510, cal: 980, av: true },
+        { name: 'Гавайская', price: 640, w: 500, cal: 860, av: true },
+      ],
+      'Напитки': [
+        { name: 'Капучино 300мл', price: 280, w: 300, cal: 90, av: true },
+        { name: 'Латте 400мл', price: 260, w: 400, cal: 110, av: true },
+        { name: 'Апельсиновый сок', price: 220, w: 250, cal: 115, av: true },
+        { name: 'Вода Evian 0.5л', price: 120, w: 500, cal: 0, av: true },
+      ],
+      'Десерты': [
+        { name: 'Тирамису', price: 390, w: 150, cal: 320, av: true },
+        { name: 'Чизкейк Нью-Йорк', price: 350, w: 140, cal: 290, av: true },
+        { name: 'Панна-котта', price: 280, w: 130, cal: 240, av: false },
+      ],
+    };
+    let currentCat = 'Закуски';
+    let cart = [];
+    let orderType = 'dine_in';
+
+    const STATUS_LABELS = { new: 'Новый', confirmed: 'Подтверждён', cooking: 'Готовится', ready: 'Готов', delivering: 'Доставляется', delivered: 'Доставлен', cancelled: 'Отменён' };
+    const STATUS_CLASS = { new: 's-new', cooking: 's-cooking', ready: 's-ready', delivering: 's-delivering', delivered: 's-delivered', cancelled: 's-cancelled' };
+    const STATUS_NEXT = { new: 'cooking', cooking: 'ready', ready: 'delivering', delivering: 'delivered' };
+    const STATUS_COLOR = { new: '#2563EB', cooking: '#F59E0B', ready: '#10B981', delivering: '#7C3AED', delivered: '#475569', cancelled: '#EF4444' };
+
+    const EMPLOYEES = [
+      { id: 1, name: 'Алексей Смирнов', pos: 'Администратор', email: 'admin@fs.ru', phone: '+7 916 123-45-67', since: '15.01.2023', active: true, role: 'admin' },
+      { id: 2, name: 'Мария Петрова', pos: 'Менеджер смены', email: 'manager@fs.ru', phone: '+7 916 765-43-21', since: '01.03.2023', active: true, role: 'manager' },
+      { id: 3, name: 'Иван Козлов', pos: 'Официант', email: 'waiter1@fs.ru', phone: '+7 916 888-88-88', since: '10.01.2024', active: true, role: 'waiter' },
+      { id: 4, name: 'Ольга Фёдорова', pos: 'Официант', email: 'waiter2@fs.ru', phone: '+7 916 777-77-77', since: '20.05.2024', active: true, role: 'waiter' },
+      { id: 5, name: 'Дмитрий Фролов', pos: 'Курьер', email: 'courier@fs.ru', phone: '+7 916 666-66-66', since: '01.09.2024', active: true, role: 'courier' },
+      { id: 6, name: 'Анна Николаева', pos: 'Официант', email: 'waiter3@fs.ru', phone: '+7 916 444-44-44', since: '01.12.2024', active: false, role: 'waiter' },
+    ];
+    const ROLE_COLORS = { admin: 'badge-orange', manager: 'badge-blue', waiter: 'badge-purple', courier: 'badge-green' };
+    const ROLE_LABELS = { admin: 'Администратор', manager: 'Менеджер', waiter: 'Официант', courier: 'Курьер' };
+
+    const BAR_DATA = [
+      { day: 'Пн', val: 32 }, { day: 'Вт', val: 41 }, { day: 'Ср', val: 28 }, { day: 'Чт', val: 45 },
+      { day: 'Пт', val: 68 }, { day: 'Сб', val: 85 }, { day: 'Вс', val: 52 },
+    ];
+    const TOP_DISHES = [
+      { name: 'Пицца Маргарита', qty: 287, rev: '178 940 ₽' },
+      { name: 'Капучино 300мл', qty: 241, rev: '67 480 ₽' },
+      { name: 'Борщ со сметаной', qty: 198, rev: '75 240 ₽' },
+      { name: 'Греческий салат', qty: 176, rev: '79 200 ₽' },
+      { name: 'Тирамису', qty: 154, rev: '60 060 ₽' },
+      { name: 'Карпаччо', qty: 143, rev: '97 240 ₽' },
+      { name: 'Пицца Пепперони', qty: 138, rev: '96 600 ₽' },
+      { name: 'Латте 400мл', qty: 121, rev: '31 460 ₽' },
+      { name: 'Цезарь с курицей', qty: 118, rev: '56 640 ₽' },
+      { name: 'Панна-котта', qty: 97, rev: '27 160 ₽' },
+    ];
+
+    function doLogin() {
+      const e = document.getElementById('login-email').value;
+      const p = document.getElementById('login-pass').value;
+      if (!e || !p) { showLoginError(); return; }
+      if (p !== 'password123') { showLoginError(); return; }
+      const role = e.includes('admin') ? 'admin' : e.includes('manager') ? 'manager' : 'waiter';
+      loginAs(role);
+    }
+    function quickLogin(role) { loginAs(role); }
+    function showLoginError() {
+      document.getElementById('login-error').style.display = 'block';
+      setTimeout(() => document.getElementById('login-error').style.display = 'none', 3000);
+    }
+    function loginAs(role) {
+      currentUser = USERS[role];
+      document.getElementById('user-name').textContent = currentUser.name;
+      document.getElementById('user-avatar').textContent = currentUser.initials;
+      document.getElementById('screen-login').style.display = 'none';
+      document.getElementById('topbar').style.display = 'flex';
+      document.getElementById('main-layout').style.display = 'flex';
+      if (role === 'admin' || role === 'manager') {
+        document.getElementById('nav-employees').style.display = '';
+        document.getElementById('nav-reports').style.display = '';
+      }
+      switchScreen('orders');
+      renderOrders();
+      renderMenu();
+      renderEmployees();
+      buildReport();
+      showToast('Добро пожаловать, ' + currentUser.name + '!');
+    }
+    function logout() {
+      currentUser = null;
+      document.getElementById('screen-login').style.display = 'flex';
+      document.getElementById('topbar').style.display = 'none';
+      document.getElementById('main-layout').style.display = 'none';
+      document.getElementById('nav-employees').style.display = 'none';
+      document.getElementById('nav-reports').style.display = 'none';
+    }
+
+    function switchScreen(name) {
+      ['orders', 'menu', 'employees', 'reports'].forEach(s => {
+        document.getElementById('screen-' + s).classList.remove('active');
+        const n = document.getElementById('nav-' + s);
+        if (n) n.classList.remove('active');
+      });
+      document.getElementById('screen-' + name).classList.add('active');
+      const n = document.getElementById('nav-' + name);
+      if (n) n.classList.add('active');
+      const sidebar = document.getElementById('sidebar');
+      sidebar.style.display = name === 'orders' ? 'flex' : 'none';
+    }
+    function switchSub(sub) {
+      ['orders', 'history'].forEach(s => document.getElementById('sb-' + s) && document.getElementById('sb-' + s).classList.remove('active'));
+      document.getElementById('sb-' + sub).classList.add('active');
+      if (sub === 'history') showToast('История заказов: загружено 100 записей');
+    }
+
+    function renderOrders() {
+      const active = orders.filter(o => !['delivered', 'cancelled'].includes(o.status));
+      document.getElementById('kpi-active').textContent = active.length;
+      const grid = document.getElementById('orders-grid');
+      grid.innerHTML = active.map(o => `
+    <div class="order-card ${STATUS_CLASS[o.status]}" style="border-color:${STATUS_COLOR[o.status]}">
+      <div class="order-header">
+        <span class="order-id">${o.id}</span>
+        <span class="order-loc"><i class="ti ti-map-pin" style="font-size:11px" aria-hidden="true"></i> ${o.loc}</span>
+      </div>
+      <div><span class="status-badge ${STATUS_CLASS[o.status]}">${STATUS_LABELS[o.status]}</span></div>
+      <div class="order-items">${o.items}</div>
+      <div class="order-footer">
+        <span class="order-sum">${o.sum.toLocaleString('ru')} ₽</span>
+        ${STATUS_NEXT[o.status] ? `<button class="btn-status" onclick="nextStatus('${o.id}')">→ ${STATUS_LABELS[STATUS_NEXT[o.status]]}</button>` : `<span style="font-size:11px;color:var(--muted)">Финал</span>`}
+      </div>
+    </div>
+  `).join('');
+    }
+
+    function nextStatus(id) {
+      const o = orders.find(x => x.id === id);
+      if (!o || !STATUS_NEXT[o.status]) return;
+      o.status = STATUS_NEXT[o.status];
+      renderOrders();
+      showToast(`Заказ ${id}: статус → ${STATUS_LABELS[o.status]}`);
+    }
+
+    function addNewOrder() {
+      const newO = {
+        id: '#0' + (nextId++),
+        loc: 'Стол ' + Math.ceil(Math.random() * 10),
+        type: 'dine_in',
+        items: 'Новый заказ',
+        status: 'new',
+        sum: Math.round((Math.random() * 1500 + 300) / 10) * 10
+      };
+      orders.unshift(newO);
+      renderOrders();
+      showToast('Новый заказ ' + newO.id + ' создан!');
+    }
+
+    function renderMenu() {
+      const catList = document.getElementById('cat-list');
+      catList.innerHTML = CATEGORIES.map(c => `
+    <div class="cat-item ${c === currentCat ? 'active' : ''}" onclick="selectCat('${c}')">${c}</div>
+  `).join('');
+      renderDishes();
+    }
+    function selectCat(cat) {
+      currentCat = cat;
+      document.getElementById('dish-search').value = '';
+      renderMenu();
+    }
+    function filterDishes() { renderDishes(); }
+    function renderDishes() {
+      const q = document.getElementById('dish-search').value.toLowerCase();
+      const dishes = DISHES[currentCat].filter(d => d.name.toLowerCase().includes(q));
+      document.getElementById('dish-tbody').innerHTML = dishes.map(d => `
+    <tr class="dish-row ${!d.av ? '' : 'selected-none'}" ondblclick="addToCart(${JSON.stringify(d).replace(/"/g, '&quot;')})">
+      <td>${d.name}</td>
+      <td style="font-weight:600;color:var(--orange)">${d.price} ₽</td>
+      <td style="color:var(--muted)">${d.w} г</td>
+      <td style="color:var(--muted)">${d.cal}</td>
+      <td><span class="dish-avail ${d.av ? 'yes' : 'no'}"></span></td>
+    </tr>
+  `).join('');
+    }
+    function addToCart(dish) {
+      if (!dish.av) { showToast('Блюдо недоступно'); return; }
+      const ex = cart.find(i => i.name === dish.name);
+      if (ex) ex.qty++;
+      else cart.push({ ...dish, qty: 1 });
+      renderCart();
+    }
+    function changeQty(name, delta) {
+      const i = cart.findIndex(x => x.name === name);
+      if (i < 0) return;
+      cart[i].qty += delta;
+      if (cart[i].qty <= 0) cart.splice(i, 1);
+      renderCart();
+    }
+    function renderCart() {
+      const el = document.getElementById('cart-items');
+      if (!cart.length) {
+        el.innerHTML = '<div class="empty-cart"><i class="ti ti-shopping-cart" style="font-size:28px;display:block;opacity:.3;margin-bottom:6px" aria-hidden="true"></i>Дважды кликните<br>по блюду чтобы добавить</div>';
+        document.getElementById('cart-total').textContent = '0 ₽';
+        return;
+      }
+      el.innerHTML = cart.map(i => `
+    <div class="cart-item">
+      <span class="cart-item-name">${i.name}</span>
+      <div class="cart-qty">
+        <button class="qty-btn" onclick="changeQty('${i.name}',-1)">−</button>
+        <span style="font-size:13px;font-weight:600;min-width:16px;text-align:center">${i.qty}</span>
+        <button class="qty-btn" onclick="changeQty('${i.name}',1)">+</button>
+      </div>
+      <span class="cart-item-price">${(i.price * i.qty).toLocaleString('ru')} ₽</span>
+    </div>
+  `).join('');
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cart-total').textContent = total.toLocaleString('ru') + ' ₽';
+    }
+    function setType(t) {
+      orderType = t;
+      ['dine', 'take', 'del'].forEach(x => document.getElementById('type-' + x).classList.remove('active'));
+      document.getElementById(t === 'dine_in' ? 'type-dine' : t === 'takeaway' ? 'type-take' : 'type-del').classList.add('active');
+    }
+    function placeOrder() {
+      if (!cart.length) { showToast('Корзина пуста'); return; }
+      const sum = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const loc = orderType === 'dine_in' ? 'Стол ' + Math.ceil(Math.random() * 10) : orderType === 'takeaway' ? 'Навынос' : 'Доставка';
+      const items = cart.map(i => i.name + (i.qty > 1 ? ' × ' + i.qty : '')).join(', ');
+      const newO = { id: '#0' + (nextId++), loc, type: orderType, items, status: 'new', sum };
+      orders.unshift(newO);
+      clearCart();
+      showToast('Заказ ' + newO.id + ' оформлен на ' + sum.toLocaleString('ru') + ' ₽!');
+    }
+    function clearCart() {
+      cart = [];
+      renderCart();
+    }
+
+    function renderEmployees() {
+      document.getElementById('emp-tbody').innerHTML = EMPLOYEES.map(e => `
+    <tr>
+      <td style="color:var(--muted)">${e.id}</td>
+      <td><span class="emp-name">${e.name}</span></td>
+      <td>${e.pos}</td>
+      <td style="color:var(--muted);font-size:12px">${e.email}</td>
+      <td style="color:var(--muted);font-size:12px">${e.phone}</td>
+      <td style="color:var(--muted);font-size:12px">${e.since}</td>
+      <td><span class="badge ${e.active ? 'badge-green' : 'badge-red'}">${e.active ? 'Активен' : 'Неактивен'}</span></td>
+      <td>
+        <span class="badge ${ROLE_COLORS[e.role]}">${ROLE_LABELS[e.role]}</span>
+      </td>
+    </tr>
+  `).join('');
+    }
+
+    function buildReport() {
+      const max = Math.max(...BAR_DATA.map(d => d.val));
+      document.getElementById('bar-chart').innerHTML = BAR_DATA.map(d => `
+    <div class="bar-col">
+      <span class="bar-val">${d.val}</span>
+      <div class="bar" style="height:${Math.round(d.val / max * 100)}%;background:${d.val === max ? 'var(--orange)' : 'var(--blue)'}"
+           title="${d.day}: ${d.val} тыс. ₽"></div>
+      <span class="bar-label">${d.day}</span>
+    </div>
+  `).join('');
+      document.getElementById('top-list').innerHTML = TOP_DISHES.map((d, i) => `
+    <li>
+      <span class="top-rank ${i === 0 ? 'gold' : ''}">${i + 1}</span>
+      <span class="top-name">${d.name}</span>
+      <span class="top-qty">${d.qty} шт</span>
+      <span class="top-rev">${d.rev}</span>
+    </li>
+  `).join('');
+      showToast('Отчёт построен за выбранный период');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.style.display = 'none', 2800);
+    }
+
+    document.getElementById('login-pass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+  </script>
+</body>
+</html>
